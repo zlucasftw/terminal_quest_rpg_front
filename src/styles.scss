@@ -1,0 +1,570 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Terminal-style global styles */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #1a1a1a;
+  color: #ffb000;
+  font-family: 'VT323', 'Share Tech Mono', 'Courier New', monospace;
+  font-size: 18px;
+  line-height: 1.2;
+  overflow-x: hidden;
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+}
+
+/* Terminal cursor */
+.cursor::after {
+  content: '█';
+  animation: blink 1s infinite;
+}
+
+/* Subtle retro glow text effect */
+.retro-glow {
+  text-shadow: 0 0 1px rgba(255, 176, 0, 0.4);
+}
+
+/* ASCII art styling */
+.ascii-art {
+  font-family: 'VT323', monospace;
+  font-size: 12px;
+  line-height: 1;
+  white-space: pre;
+}
+
+/* Landing page specific tuning for ASCII art and layout (minimal, style-only) */
+app-landing .terminal-window {
+  max-width: min(880px, 96vw);
+  margin-left: auto;
+  margin-right: auto;
+  padding: clamp(16px, 3vw, 32px);
+}
+
+app-landing .ascii-art {
+  /* Make ASCII art readable across phone, tablet, desktop, TV */
+  font-size: clamp(7px, 1vw, 16px);
+  line-height: 1.05;
+  /* Use a robust monospaced font stack with box-drawing support */
+  font-family: Consolas, "Lucida Console", "Courier New", "DejaVu Sans Mono", "Noto Sans Mono", monospace;
+  font-variant-ligatures: none;
+  -webkit-font-smoothing: antialiased;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  /* Keep spacing exact horizontally to preserve art alignment */
+  letter-spacing: 0;
+}
+
+/* ---------- Global Responsiveness (CSS-only, minimal) ---------- */
+
+/* Scale base font comfortably across devices */
+html[data-rv2='on'] { font-size: clamp(14px, calc(0.6vmin + 0.6vw), 28px); }
+
+/* Extra small phones: ensure minimum readable size */
+@media (max-width: 360px) {
+  html[data-rv2='on'] { font-size: clamp(15px, 4.2vw, 18px); }
+}
+
+/* Large desktop/TV: bump upper cap for far viewing distance */
+@media (min-width: 1920px) {
+  html[data-rv2='on'] { font-size: clamp(18px, calc(0.8vmin + 0.5vw), 26px); }
+}
+@media (min-width: 2560px) {
+  html[data-rv2='on'] { font-size: clamp(20px, calc(1vmin + 0.6vw), 30px); }
+}
+
+/* Terminal windows should never overflow viewport on small screens */
+html[data-rv2='on'] .terminal-window { max-width: 100%; overflow-wrap: anywhere; }
+
+/* Campaign Gameplay: stack sidebar below content on small screens */
+html[data-rv2='on'] app-campaign-gameplay .character-sidebar { width: 100%; }
+@media (min-width: 1024px) {
+  html[data-rv2='on'] app-campaign-gameplay .character-sidebar { width: 20rem; /* matches w-80 */ }
+}
+
+/* Prevent fixed-height view jumps on mobile; allow vertical growth */
+html[data-rv2='on'] app-campaign-gameplay .narrative-content { max-width: 100%; }
+
+/* Tighten paddings on narrow viewports for better fit */
+@media (max-width: 480px) {
+  html[data-rv2='on'] .terminal-window { padding: 12px !important; }
+}
+
+/* Auth and forms: inputs should fill container on mobile */
+html[data-rv2='on'] .input-terminal, html[data-rv2='on'] .btn-terminal { width: 100%; max-width: 100%; }
+@media (min-width: 640px) {
+  html[data-rv2='on'] .input-terminal, html[data-rv2='on'] .btn-terminal { width: auto; }
+}
+
+/* Header nav: ensure wrapping without overflow on small screens (scoped, togglable) */
+html[data-rv2='on'] app-header nav, 
+html[data-rv2='on'] app-header .nav, 
+html[data-rv2='on'] app-header .nav-links { 
+  flex-wrap: wrap; 
+  row-gap: 6px;
+}
+
+/* Tables and lists: enable horizontal scroll within container when needed */
+html[data-rv2='on'] .table-responsive { overflow-x: auto; max-width: 100%; }
+
+/* Ensure grids shrink properly inside bordered boxes */
+html[data-rv2='on'] .min-w-0 { min-width: 0; }
+
+/* Terminal prompt styles inspired by modern CLI tools */
+.prompt::before {
+  content: '❯ ';
+  color: #ff8c00;
+}
+
+.prompt-user::before {
+  content: '$ ';
+  color: #ffb000;
+}
+
+.prompt-system::before {
+  content: '# ';
+  color: #ff6b6b;
+}
+
+.prompt-info::before {
+  content: 'ℹ ';
+  color: #4ecdc4;
+}
+
+.prompt-success::before {
+  content: '✓ ';
+  color: #95e1d3;
+}
+
+.prompt-error::before {
+  content: '✗ ';
+  color: #ff6b6b;
+}
+
+.prompt-warning::before {
+  content: '⚠ ';
+  color: #fce38a;
+}
+
+/* Pixel art styling */
+.pixel-art {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Terminal window styling */
+.terminal-window {
+  background: #1a1a1a;
+  border: 2px solid #404040;
+  border-radius: 0;
+  box-shadow: 
+    0 0 10px rgba(255, 176, 0, 0.1),
+    inset 0 0 10px rgba(255, 176, 0, 0.02);
+  position: relative;
+}
+
+/* CRT screen effect */
+.terminal-window::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    transparent 50%, 
+    rgba(255, 176, 0, 0.005) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Scanlines effect */
+.terminal-window::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 176, 0, 0.01) 2px,
+    rgba(255, 176, 0, 0.01) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #404040;
+  border: 1px solid #ffb000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555555;
+}
+
+/* Button styling */
+.btn-terminal {
+@apply bg-transparent border border-terminal-text text-terminal-text px-4 py-2 font-mono;
+@apply hover:bg-terminal-text hover:text-terminal-bg transition-colors duration-200;
+@apply focus:outline-none focus:ring-2 focus:ring-terminal-accent;
+}
+
+.btn-terminal:disabled {
+@apply opacity-50 cursor-not-allowed;
+}
+
+/* Input styling */
+.input-terminal {
+@apply bg-transparent border border-terminal-text text-terminal-text px-3 py-2 font-mono;
+@apply focus:outline-none focus:ring-2 focus:ring-terminal-accent focus:border-terminal-accent;
+@apply placeholder-gray-500;
+}
+
+/* Form styling */
+.form-terminal {
+@apply space-y-4;
+}
+
+.form-group {
+@apply flex flex-col space-y-2;
+}
+
+.form-label {
+@apply text-terminal-accent font-mono text-sm;
+}
+
+
+/* Responsive form shells across breakpoints */
+.form-terminal {
+  width: min(100%, 640px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 1024px) {
+  .form-terminal {
+    width: min(100%, 680px);
+  }
+}
+
+@media (min-width: 1440px) {
+  .form-terminal {
+    width: min(100%, 720px);
+  }
+}
+
+@media (min-width: 1920px) {
+  .form-terminal {
+    width: min(100%, 780px);
+  }
+}
+
+@media (max-width: 640px) {
+  .form-terminal {
+    width: 100%;
+  }
+
+  .form-terminal .flex.gap-3,
+  .form-terminal .flex.space-x-3,
+  .form-terminal .flex.space-x-4,
+  .form-terminal .flex.space-x-6 {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem !important;
+  }
+
+  .form-terminal .flex.gap-3 > *,
+  .form-terminal .flex.space-x-3 > *,
+  .form-terminal .flex.space-x-4 > *,
+  .form-terminal .flex.space-x-6 > * {
+    flex: 1 1 100%;
+  }
+
+  .form-terminal .flex.items-center.gap-2 {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .form-terminal .grid.grid-cols-2,
+  .form-terminal .grid.grid-cols-3,
+  .form-terminal .grid.grid-cols-4,
+  .form-terminal .grid.grid-cols-5 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .form-terminal .flex.space-x-3 > :not([hidden]) ~ :not([hidden]),
+  .form-terminal .flex.space-x-4 > :not([hidden]) ~ :not([hidden]),
+  .form-terminal .flex.space-x-6 > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 1920px) {
+  .form-terminal .input-terminal,
+  .form-terminal .btn-terminal {
+    font-size: 1.05rem;
+    padding: 0.85rem 1.2rem;
+  }
+
+  .form-terminal .form-label {
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (min-width: 2560px) {
+  .form-terminal .input-terminal,
+  .form-terminal .btn-terminal {
+    font-size: 1.15rem;
+    padding: 1rem 1.4rem;
+  }
+
+  .form-terminal .form-label {
+    font-size: 1.1rem;
+  }
+
+  .form-terminal .status-bar,
+  .form-terminal .text-terminal-text,
+  .form-terminal .text-terminal-accent {
+    font-size: clamp(1rem, 0.9rem + 0.2vw, 1.3rem);
+  }
+}
+
+/* Component-level layout constraints for forms */
+app-login .terminal-window,
+app-register .terminal-window {
+  width: min(100%, 460px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+app-character-create > .terminal-window,
+app-character-edit > .terminal-window,
+app-profile > .terminal-window {
+  width: min(100%, 860px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 640px) {
+  app-login .terminal-window,
+  app-register .terminal-window,
+  app-character-create > .terminal-window,
+  app-character-edit > .terminal-window,
+  app-profile > .terminal-window {
+    padding: clamp(16px, 5vw, 24px);
+  }
+}
+
+@media (min-width: 1280px) {
+  app-character-create > .terminal-window,
+  app-character-edit > .terminal-window,
+  app-profile > .terminal-window {
+    width: min(100%, 940px);
+  }
+}
+
+@media (min-width: 1600px) {
+  app-character-create > .terminal-window,
+  app-character-edit > .terminal-window,
+  app-profile > .terminal-window {
+    width: min(100%, 1040px);
+  }
+}
+
+@media (min-width: 1920px) {
+  app-login .terminal-window,
+  app-register .terminal-window {
+    width: min(100%, 520px);
+    padding: clamp(28px, 2.5vw, 40px);
+  }
+
+  app-character-create > .terminal-window,
+  app-character-edit > .terminal-window,
+  app-profile > .terminal-window {
+    width: min(100%, 1160px);
+    padding: clamp(32px, 3vw, 48px);
+  }
+}
+
+app-profile > .terminal-window .terminal-window {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* CLI-inspired status indicators */
+.status-bar {
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  padding: 8px 12px;
+  background: rgba(255, 176, 0, 0.05);
+  border-left: 3px solid #ffb000;
+  margin: 8px 0;
+}
+
+.status-loading::before {
+  content: '⠋';
+  animation: spinner 1s linear infinite;
+  margin-right: 8px;
+}
+
+.status-success::before {
+  content: '✓';
+  color: #95e1d3;
+  margin-right: 8px;
+}
+
+.status-error::before {
+  content: '✗';
+  color: #ff6b6b;
+  margin-right: 8px;
+}
+
+/* CLI spinner animation */
+@keyframes spinner {
+  0% { content: '⠋'; }
+  12.5% { content: '⠙'; }
+  25% { content: '⠹'; }
+  37.5% { content: '⠸'; }
+  50% { content: '⠼'; }
+  62.5% { content: '⠴'; }
+  75% { content: '⠦'; }
+  87.5% { content: '⠧'; }
+  100% { content: '⠇'; }
+}
+
+/* Progress bar inspired by CLI tools */
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 176, 0, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffb000, #ff8c00);
+  transition: width 0.3s ease;
+}
+
+/* CLI-style code blocks */
+.code-block {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #404040;
+  padding: 12px;
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+/* Animation classes */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Typewriter effect like CLI tools */
+.typewriter {
+  overflow: hidden;
+  border-right: 2px solid #ffb000;
+  white-space: nowrap;
+  animation: 
+    typing 2s steps(40, end),
+    blink-caret 1s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: #ffb000; }
+}
+
+/* --- Overrides to fix encoding/symbol issues and spinner --- */
+.cursor::after {
+  content: '_';
+  animation: blink 1s infinite;
+}
+
+.prompt-success::before {
+  content: '+ ';
+  color: #95e1d3;
+}
+
+.status-loading::before {
+  content: '|';
+  animation: spinner 1s steps(4) infinite;
+  margin-right: 8px;
+}
+
+.status-success::before {
+  content: '+';
+  color: #95e1d3;
+  margin-right: 8px;
+}
+
+@keyframes spinner {
+  0% { content: '|'; }
+  25% { content: '/'; }
+  50% { content: '-'; }
+  75% { content: '\\'; }
+  100% { content: '|'; }
+}
+
+
+

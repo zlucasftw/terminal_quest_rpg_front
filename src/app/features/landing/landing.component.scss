@@ -1,0 +1,132 @@
+.landing-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background: radial-gradient(circle at top, rgba(255, 176, 0, 0.08), rgba(0, 0, 0, 0.95));
+  font-family: 'Courier New', Courier, monospace;
+  color: #f5f5f5;
+}
+
+.terminal-window {
+  width: 100%;
+  max-width: 880px;
+  border: 2px solid #ffb000;
+  background: rgba(10, 10, 10, 0.95);
+  box-shadow: 0 0 30px rgba(255, 176, 0, 0.12);
+}
+
+.terminal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 2px solid rgba(255, 176, 0, 0.35);
+  background: linear-gradient(90deg, rgba(255, 176, 0, 0.2), rgba(255, 176, 0, 0.05));
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  color: #ffb000;
+}
+
+.terminal-controls {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid rgba(255, 176, 0, 0.4);
+  border-radius: 4px;
+  color: #ffb000;
+}
+
+.terminal-content {
+  padding: 2rem 2.5rem;
+  text-align: center;
+}
+
+.ascii-art {
+  color: #ffb000;
+  font-size: 20px;
+  line-height: 10;
+  margin: 0 auto 2rem;
+  overflow-x: auto;
+  max-width: 100%;
+  text-shadow: 0 0 12px rgba(255, 176, 0, 0.25);
+}
+
+.intro-text {
+  margin: 1.5rem auto 2rem;
+  max-width: 640px;
+  text-align: center;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.04em;
+}
+
+.intro-text p {
+  margin: 0.5rem 0;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.terminal-button {
+  min-width: 200px;
+  padding: 0.75rem 2rem;
+  border: 2px solid #ffb000;
+  background: transparent;
+  color: #ffb000;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.terminal-button:hover {
+  background: #ffb000;
+  color: #0a0a0a;
+  box-shadow: 0 0 18px rgba(255, 176, 0, 0.35);
+}
+
+.terminal-note {
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 768px) {
+  .landing-container {
+    padding: 1.25rem;
+  }
+
+  .terminal-content {
+    padding: 1.5rem;
+  }
+
+  .ascii-art {
+    font-size: 6px;
+  }
+
+  .intro-text {
+    text-align: center;
+  }
+
+  .terminal-button {
+    width: 100%;
+  }
+}

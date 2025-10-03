@@ -1,0 +1,172 @@
+.terminal-container {
+  background: #1a1a1a;
+  color: #ffb000;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.terminal-header {
+  border-bottom: 1px solid #404040;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.terminal-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+  color: #ffb000;
+  letter-spacing: 0.08em;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.terminal-button {
+  background: transparent;
+  border: 1px solid #404040;
+  color: #ffb000;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.2s;
+
+  &:hover {
+    background: #ffb000;
+    color: #1a1a1a;
+  }
+
+  &.secondary {
+    border-color: #888;
+    color: #888;
+  }
+}
+
+.terminal-loading,
+.terminal-error,
+.terminal-section {
+  border: 1px solid #404040;
+  background: rgba(255, 176, 0, 0.05);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.loading-text {
+  text-align: center;
+  font-size: 16px;
+  animation: blink 1.2s linear infinite;
+}
+
+.terminal-error {
+  border-color: #f22;
+  color: #f66;
+  background: rgba(255, 0, 0, 0.08);
+  text-align: center;
+}
+
+.history-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.detail-header,
+.detail-row {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.detail-label {
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-value {
+  color: #ffb000;
+  font-weight: 600;
+}
+
+.detail-block {
+  border: 1px dashed #404040;
+  padding: 16px;
+  background: rgba(0,0,0,0.3);
+
+  .prompt {
+    display: inline-block;
+    font-size: 12px;
+    margin-bottom: 8px;
+    letter-spacing: 0.1em;
+    color: #ff8c00;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+}
+
+.llm-payload {
+  margin: 0;
+  max-height: 320px;
+  overflow: auto;
+  background: #000;
+  border: 1px solid #404040;
+  padding: 12px;
+  color: #ffb000;
+}
+
+.empty-state {
+  text-align: center;
+  color: #888;
+
+  .empty-text {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .empty-subtitle {
+    font-size: 14px;
+  }
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

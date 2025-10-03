@@ -1,0 +1,138 @@
+:host .attribute-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  :host .attribute-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  :host .attribute-wrapper {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+:host .attribute-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid rgba(255, 176, 0, 0.35);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+:host .attribute-name {
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: #ffb000;
+}
+
+:host .attribute-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+:host .attribute-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.35rem;
+  padding: 0.3rem 0.55rem;
+  line-height: 1;
+  font-size: 0.95rem;
+}
+
+:host .attribute-btn:disabled {
+  opacity: 0.6;
+}
+
+:host .attribute-value {
+  width: 2.8rem;
+  text-align: center;
+  padding: 0.32rem 0.35rem;
+  font-size: 0.95rem;
+}
+
+:host select.input-terminal {
+  background-color: rgba(18, 18, 18, 0.95);
+  color: inherit;
+  border-color: #404040;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 1.2rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #ffb000 50%),
+    linear-gradient(135deg, #ffb000 50%, transparent 50%),
+    linear-gradient(to right, #404040, #404040);
+  background-position:
+    calc(100% - 0.6rem) 53%,
+    calc(100% - 0.36rem) 53%,
+    calc(100% - 1.05rem) 50%;
+  background-size: 0.22rem 0.22rem, 0.22rem 0.22rem, 1px 55%;
+  background-repeat: no-repeat;
+}
+
+:host select.input-terminal:hover,
+:host select.input-terminal:focus {
+  background-color: rgba(12, 12, 12, 0.98);
+  border-color: #ffb000;
+  box-shadow: 0 0 0 1px rgba(255, 176, 0, 0.25);
+}
+
+:host select.input-terminal option,
+:host select.input-terminal optgroup {
+  background-color: #111;
+  color: #ffdf8a;
+}
+
+:host select.input-terminal option:hover,
+:host select.input-terminal option:checked {
+  background-color: #1f1f1f;
+  color: #ffb000;
+}
+
+:host select.input-terminal::-ms-expand {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  :host .attribute-controls {
+    gap: 0.5rem;
+  }
+
+  :host .attribute-btn,
+  :host .attribute-value {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1920px) {
+  :host .attribute-card {
+    padding: 0.55rem 0.75rem;
+  }
+
+  :host .attribute-btn {
+    min-width: 2.7rem;
+    padding: 0.38rem 0.6rem;
+    font-size: 1.05rem;
+  }
+
+  :host .attribute-value {
+    width: 3.1rem;
+    font-size: 1.05rem;
+  }
+
+  :host select.input-terminal {
+    font-size: 1.05rem;
+  }
+}

@@ -1,0 +1,124 @@
+    <div class="flex items-center justify-center p-4 py-8">
+      <div class="terminal-window border border-terminal-border p-8 w-full max-w-md">
+        <div class="text-center mb-8">
+          <div class="ascii-art text-terminal-accent mb-4">
+┌─────────────────────────────────────┐
+│        NEW USER REGISTRATION        │
+└─────────────────────────────────────┘
+          </div>
+          <h1 class="text-2xl font-bold text-terminal-accent retro-glow mb-2 font-pixel">
+            <span class="cursor">CRIAR CONTA</span>
+          </h1>
+          <div class="status-bar mb-4">
+            <span class="prompt-info">Inicie um novo perfil de usuário no sistema</span>
+          </div>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="form-terminal">
+          <div class="form-group">
+            <label class="form-label">
+              <span class="prompt">NOME:</span>
+            </label>
+            <input 
+              type="text" 
+              formControlName="name"
+              class="input-terminal w-full"
+              placeholder="Escolha um nome de usuário"
+              [class.border-terminal-error]="registerForm.get('name')?.invalid && registerForm.get('name')?.touched">
+            <div *ngIf="registerForm.get('name')?.invalid && registerForm.get('name')?.touched" 
+                 class="text-terminal-error text-sm mt-1">
+              <span *ngIf="registerForm.get('name')?.errors?.['required']">Nome é obrigatório</span>
+              <span *ngIf="registerForm.get('name')?.errors?.['minlength']">Digite um nome com no mínimo 3 caracteres</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span class="prompt">EMAIL:</span>
+            </label>
+            <input 
+              type="email" 
+              formControlName="email"
+              class="input-terminal w-full"
+              placeholder="Digite o e-mail"
+              [class.border-terminal-error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+            <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" 
+                 class="text-terminal-error text-sm mt-1">
+              <span *ngIf="registerForm.get('email')?.errors?.['required']">Email é obrigatório</span>
+              <span *ngIf="registerForm.get('email')?.errors?.['email']">Por favor, digite um email válido</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span class="prompt">SENHA:</span>
+            </label>
+            <input 
+              type="password" 
+              formControlName="password"
+              class="input-terminal w-full"
+              placeholder="Escolha a senha"
+              [class.border-terminal-error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+            <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" 
+                 class="text-terminal-error text-sm mt-1">
+              <span *ngIf="registerForm.get('password')?.errors?.['required']">Senha é obrigatória</span>
+              <span *ngIf="registerForm.get('password')?.errors?.['minlength']">A senha deve ter no minímo 6 caracteres</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <span class="prompt">CONFIRME A SENHA:</span>
+            </label>
+            <input 
+              type="password" 
+              formControlName="confirmPassword"
+              class="input-terminal w-full"
+              placeholder="Confirme a senha"
+              [class.border-terminal-error]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
+            <div *ngIf="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched" 
+                 class="text-terminal-error text-sm mt-1">
+              <span *ngIf="registerForm.get('confirmPassword')?.errors?.['required']">Por favor, confirme sua senha!</span>
+            </div>
+            <div *ngIf="registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched" 
+                 class="text-terminal-error text-sm mt-1">
+              Senhas não são iguais
+            </div>
+          </div>
+
+          <app-error-display 
+            [error]="errorMessage"
+            [showRetry]="true"
+            (dismissed)="errorMessage = ''"
+            (retryClicked)="onSubmit()">
+          </app-error-display>
+
+          <div class="space-y-4">
+            <button 
+              type="submit" 
+              [disabled]="registerForm.invalid || isLoading"
+              class="btn-terminal w-full">
+              <span *ngIf="!isLoading">[CADASTRAR]</span>
+              <span *ngIf="isLoading">[CRIANDO A CONTA...]</span>
+            </button>
+
+            <div *ngIf="isLoading" class="status-bar status-loading mt-4">
+              Criando um usuário e inicializando perfil...
+            </div>
+
+            <div class="text-center">
+              <span class="text-terminal-text">Já tem uma conta? </span>
+              <a routerLink="/auth/login" class="text-terminal-accent hover:underline">
+                [ENTRAR]
+              </a>
+            </div>
+          </div>
+        </form>
+
+        <div class="mt-8 text-terminal-text text-xs code-block">
+          <div class="prompt-system">ESTADO DO SISTEMA: CADASTRO DISPONÍVEL</div>
+          <div class="prompt-info">NÍVEL DE SEGURANÇA: BAIXO</div>
+          <div class="prompt-success">CRIPTOGRAFIA: HABILITADA</div>
+        </div>
+      </div>
+    </div>

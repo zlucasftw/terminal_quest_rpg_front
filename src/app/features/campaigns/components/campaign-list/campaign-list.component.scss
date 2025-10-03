@@ -1,0 +1,247 @@
+/* Campaign List Component Styles - Terminal Theme */
+
+.terminal-container {
+  min-height: 100vh;
+  background: #1a1a1a;
+  color: #ffffff;
+  font-family: 'Courier New', monospace;
+}
+
+.terminal-header {
+  border-bottom: 1px solid #333;
+  padding: 1.5rem;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.terminal-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffb000;
+}
+
+.terminal-subtitle {
+  color: #888;
+  margin-top: 0.25rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.terminal-section {
+  padding: 1.5rem;
+  border-bottom: 1px solid #333;
+}
+
+.section-title {
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: #ffb000;
+  margin-bottom: 1rem;
+}
+
+.campaigns-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .campaigns-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .campaigns-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.campaign-card {
+  border: 1px solid #333;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #1a1a1a;
+}
+
+.campaign-card:hover {
+  border-color: #ffb000;
+  box-shadow: 0 4px 6px rgba(255, 176, 0, 0.1);
+}
+
+.campaign-card.active {
+  border-color: #00ff00;
+  background: rgba(0, 255, 0, 0.05);
+}
+
+.campaign-card.active:hover {
+  border-color: #00ff00;
+}
+
+.campaign-card.completed {
+  border-color: #888;
+  background: rgba(136, 136, 136, 0.05);
+}
+
+.campaign-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.campaign-title {
+  font-weight: bold;
+  color: #ffb000;
+}
+
+.difficulty-badge, .status-badge {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-radius: 0.25rem;
+  border: 1px solid;
+}
+
+.difficulty-badge.easy {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+  border-color: #22c55e;
+}
+
+.difficulty-badge.medium {
+  background: rgba(234, 179, 8, 0.2);
+  color: #eab308;
+  border-color: #eab308;
+}
+
+.difficulty-badge.hard {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+.difficulty-badge.nightmare {
+  background: rgba(168, 85, 247, 0.2);
+  color: #a855f7;
+  border-color: #a855f7;
+}
+
+.status-badge.completed {
+  background: rgba(0, 255, 0, 0.2);
+  color: #00ff00;
+  border-color: #00ff00;
+}
+
+.campaign-info {
+  margin-bottom: 0.75rem;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.info-label {
+  color: #888;
+}
+
+.info-value {
+  color: #ffffff;
+}
+
+.campaign-description {
+  font-size: 0.875rem;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 0.5rem;
+  background: #333;
+  margin-bottom: 0.75rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #00ff00;
+  transition: all 0.3s;
+}
+
+.campaign-actions {
+  text-align: center;
+}
+
+.action-hint {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.empty-text {
+  color: #888;
+  font-weight: bold;
+}
+
+.empty-subtitle {
+  color: #888;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.terminal-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 0;
+}
+
+.terminal-error {
+  padding: 1.5rem;
+}
+
+.terminal-button {
+  padding: 0.5rem 1rem;
+  border: 1px solid;
+  font-family: 'Courier New', monospace;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+  background: transparent;
+  cursor: pointer;
+}
+
+.terminal-button.primary {
+  border-color: #ffb000;
+  color: #ffb000;
+}
+
+.terminal-button.primary:hover {
+  background: #ffb000;
+  color: #1a1a1a;
+}
+
+.terminal-button.secondary {
+  border-color: #333;
+  color: #ffffff;
+}
+
+.terminal-button.secondary:hover {
+  border-color: #ffb000;
+  color: #ffb000;
+}
